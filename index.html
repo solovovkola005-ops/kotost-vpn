@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0a">
+<title>KOTOST VPN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d0a;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;
+}
+.app{
+ width:100%;max-width:390px;text-align:center;
+ background:#111a14;border:1px solid #244c31;
+ border-radius:28px;padding:27px 22px;
+ box-shadow:0 0 35px #00ff5520;
+}
+.logo{font-size:75px;margin:10px}
+h1{color:#55ff78;letter-spacing:2px}
+.sub{color:#91a497;font-size:14px}
+.status{margin:28px 0;color:#a6b8aa}
+.circle{
+ width:155px;height:155px;border-radius:50%;
+ border:3px solid #35e968;margin:20px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 25px #20ff5830;
+}
+.circle span{font-size:55px}
+button{
+ width:100%;padding:18px;border:0;border-radius:16px;
+ background:#42ef70;color:#061509;font-size:18px;
+ font-weight:bold;margin:15px 0;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.info{
+ background:#19251c;border-radius:14px;
+ padding:14px;margin-top:12px;text-align:left;
+ color:#b8cbbd;font-size:14px;
+}
+.info p{margin:9px 0}
+.footer{color:#66776a;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="logo">🐱</div>
+ <h1>KOTOST VPN</h1>
+ <div class="sub">ТВОЙ КОТЯЧИЙ ИНТЕРНЕТ</div>
+ <div class="circle"><span>🛡️</span></div>
+ <div class="status" id="status">● Отключено</div>
+ <button id="connect" onclick="toggleVPN()">ПОДКЛЮЧИТЬСЯ</button>
+ <div class="info">
+  <p>🌍 Сервер: Netherlands</p>
+  <p>🔐 Протокол: WireGuard</p>
+  <p>👥 Пользователей: 5</p>
+  <p>🐾 Версия: 1.0</p>
+ </div>
+ <div class="footer">
+  KOTOST VPN © 2026<br>
+  ДЕМОНСТРАЦИОННЫЙ ИНТЕРФЕЙС
+ </div>
+</div>
+<script>
+let connected=false;
+function toggleVPN(){
+ connected=!connected;
+ document.getElementById("status").textContent=
+ connected?"● Деморежим включён":"● Отключено";
+ document.getElementById("connect").textContent=
+ connected?"ОТКЛЮЧИТЬСЯ":"ПОДКЛЮЧИТЬСЯ";
+}
+</script>
+</body>
+</html>
